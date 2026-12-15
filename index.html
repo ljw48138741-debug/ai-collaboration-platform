@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>HCC Premium Wellness</title>
+<meta name="claude:search" content="한국어 웰니스 웹앱. 출입코드를 입력하면 기기별 개인 공간이 자동으로 만들어지고, 건강 체크인, 수면·운동 그래프, 애니어그램 27문항 성향 검사, 맞춤 웰니스 프로그램을 쓸 수 있습니다. 차분한 청록색 메디컬 디자인. 헬스 트래커, 건강 다이어리와 비슷합니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#EDF3F0;--card:#fff;--ink:#17282A;--mute:#5B6F6D;--line:#D5E1DC;--sp:#123B3A;--sg:#7FA999;--gold:#B9822F;--bad:#B5483A;--on:#EAF3EF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A1B;--card:#16282A;--ink:#E6EFEC;--mute:#93AAA5;--line:#28403F;--sp:#8FBFAE;--sg:#4E7D70;--on:#0E1A1B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A1B;--card:#16282A;--ink:#E6EFEC;--mute:#93AAA5;--line:#28403F;--sp:#8FBFAE;--sg:#4E7D70;--on:#0E1A1B;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif}
+h1,h2,h3{font-family:Georgia,"Noto Serif KR","Batang",serif;margin:0 0 .5rem;line-height:1.35}
+h3{font-size:1.02rem}p{margin:0 0 .6rem}.m{color:var(--mute);font-size:.9rem}.e{color:var(--bad);min-height:1.3em;font-size:.92rem}
+main,.g{max-width:40rem;margin:0 auto;padding:1.2rem 1rem 6.5rem}
+.g{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.hero{background:var(--sp);color:var(--on);border-radius:16px;padding:1.4rem;margin-bottom:1rem}
+.hero h1{font-size:1.55rem}.hero p{opacity:.85}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.9rem}
+label{display:block;font-weight:600;margin:.7rem 0 .2rem;font-size:.93rem}
+input:not([type=radio]):not([type=checkbox]),select,textarea{width:100%;min-height:44px;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.btn{min-height:44px;padding:.5rem 1.1rem;border:1px solid var(--sp);border-radius:10px;background:var(--sp);color:var(--on);font:inherit;font-weight:600;cursor:pointer}
+.btn.o{background:none;color:var(--sp)}.btn.d{background:none;color:var(--bad);border-color:var(--bad)}.btn:disabled{opacity:.5}
+.r{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem}.seg label{margin:0;font-weight:400}
+.seg input{position:absolute;opacity:0}.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;text-align:center;font-size:.78rem;background:var(--card);cursor:pointer}
+.seg input:checked+span{background:var(--sp);color:var(--on);border-color:var(--sp)}.seg input:focus-visible+span{outline:3px solid var(--gold)}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem}.cs .c{margin:0}
+.bars{display:flex;gap:6px;height:96px}.b{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute)}
+.col{flex:1;width:100%;display:flex;align-items:flex-end}.col i{display:block;width:100%;border-radius:4px;background:var(--sg)}.col i.n{background:var(--line)}.col i.t{background:var(--sp)}
+.big{font:700 2rem Georgia,serif;color:var(--sp)}.big small{font:500 .9rem system-ui;color:var(--mute)}
+.mt{height:.6rem;background:var(--line);border-radius:9px;overflow:hidden}.mt b{display:block;height:100%;background:var(--sp)}
+.tb{display:grid;grid-template-columns:6rem 1fr 1.6rem;gap:.5rem;align-items:center;font-size:.86rem;margin:.3rem 0}.tb.t .mt b{background:var(--gold)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;color:var(--ink);font:inherit;cursor:pointer}
+.q{border:0;border-bottom:1px solid var(--line);margin:0;padding:.8rem 0}.q legend{padding:0;font-weight:600}
+ul.l{list-style:none;margin:0;padding:0}.l li{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.note{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:.7rem .9rem;font-size:.88rem;margin:.8rem 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sp);padding:.3rem .3rem calc(.3rem + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;min-height:46px;border:0;background:none;color:var(--on);opacity:.75;font:inherit;font-size:.85rem;border-radius:10px;cursor:pointer}
+nav button[aria-current]{opacity:1;background:rgba(255,255,255,.16);font-weight:700}
+#t{position:fixed;left:50%;bottom:5.6rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}#t.on{opacity:1}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:30}.dlg>div{background:var(--card);border-radius:14px;padding:1.2rem;max-width:24rem;width:100%}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="t" role="status" aria-live="polite"></div>
+<script>
+const BY=[["내가 맡은 일은 정확하고 올바르게 해내야 마음이 놓인다.","규칙이나 약속을 지키지 않는 사람을 보면 불편하다.","내 안의 비판하는 목소리가 자주 들린다.","실수를 하면 오래도록 곱씹는다.","감정을 억누르고 해야 할 일을 먼저 한다.","쉬거나 놀 때도 마음 한편에서 해야 할 일을 떠올린다.","사소한 부분이 어긋나 있으면 바로잡고 싶다.","옳다고 믿는 일에는 타협하기 어렵다.","더 나은 방법이 있다고 생각하면 개선하려고 애쓴다."],["상대가 말하기 전에 필요한 것을 알아챌 때가 많다.","도움을 주고 고맙다는 말을 들을 때 가장 기쁘다.","거절하면 상대가 나를 싫어할까 걱정된다.","내가 필요한 사람이라고 느낄 때 마음이 든든하다.","내 필요를 말하기보다 상대를 먼저 챙긴다.","도움을 주었는데 알아주지 않으면 서운하다.","사람들의 감정 변화를 민감하게 느낀다.","사랑하는 사람에게 선물이나 정성을 아끼지 않는다.","관계가 가까워지도록 내가 먼저 다가가는 편이다."],["목표가 생기면 계획을 세워 빠르게 실행한다.","사람들에게 인정받을 때 에너지가 솟는다.","상황에 맞게 나를 바꾸어 좋은 인상을 준다.","실패하거나 뒤처지는 느낌이 두렵다.","결과가 눈에 보이지 않는 일은 흥미가 덜하다.","바쁘게 일할 때 살아 있다고 느낀다.","감정은 일이 끝난 뒤에 돌아보는 편이다.","효율적인 방법을 찾는 데 자신 있다.","남들보다 앞서 있는 모습을 유지하고 싶다."],["평범하다는 말보다 독특하다는 말이 좋다.","슬프고 쓸쓸한 감정에도 깊은 의미가 있다고 느낀다.","다른 사람은 가진 것을 나는 갖지 못했다고 느낄 때가 있다.","나를 완전히 이해하는 사람은 드물다고 생각한다.","기분에 따라 하고 싶은 일이 크게 달라진다.","아름다움이나 예술에 마음이 크게 움직인다.","과거의 감정이나 기억을 오래 간직한다.","일상이 밋밋하면 마음이 가라앉는다.","진짜 나다운 모습으로 살고 싶다는 갈망이 크다."],["사람을 만난 뒤에는 혼자 충전하는 시간이 꼭 필요하다.","어떤 주제를 알게 되면 끝까지 파고든다.","내 시간과 공간을 침범당하면 예민해진다.","감정을 바로 표현하기보다 머릿속에서 먼저 정리한다.","충분히 알기 전에는 행동하기 망설여진다.","많은 사람과 어울리면 에너지가 빨리 소모된다.","내가 가진 정보나 자원은 아껴 쓰려고 한다.","직접 나서기보다 지켜보는 관찰자가 편하다.","전문성을 갖추면 마음이 안정된다."],["일을 시작하기 전에 생길 수 있는 문제부터 떠올린다.","믿을 만한 사람이나 조직에 소속감을 느낀다.","중요한 결정은 여러 사람의 의견을 듣고 확인한다.","권위 있는 사람의 말이 정말 옳은지 따져 본다.","걱정이 많아 마음이 쉽게 불안해진다.","약속과 의리를 지키는 사람이라는 말을 듣는다.","갑작스러운 변화가 생기면 긴장된다.","위험을 미리 대비해 두면 안심이 된다.","내 판단을 스스로 믿기 어려울 때가 있다."],["앞으로 할 재미있는 일을 떠올리면 신이 난다.","지루한 상황을 오래 견디기 힘들다.","힘든 일이 있어도 금세 긍정적인 쪽으로 생각을 돌린다.","하고 싶은 일이 너무 많아 하나를 고르기 어렵다.","불편한 감정은 다른 활동으로 잊으려 한다.","계획을 여러 개 동시에 벌여 놓는 편이다.","구속받거나 선택지가 막히는 것이 싫다.","새로운 사람과 장소를 만나는 것이 즐겁다.","즐거운 경험을 놓치면 아쉬움이 크다."],["필요하다면 거침없이 내 의견을 말한다.","약한 모습을 보이면 이용당할까 경계한다.","불공평한 일을 보면 나서서 바로잡고 싶다.","일을 주도하고 방향을 정하는 쪽이 편하다.","에너지가 넘쳐 무엇이든 강하게 밀어붙인다.","누가 나를 통제하려 들면 강하게 반발한다.","사랑하는 사람은 내가 지켜야 한다고 느낀다.","돌려 말하기보다 직접적으로 말하는 편이다.","쉬어야 할 때도 몸을 한계까지 쓰는 경우가 있다."],["갈등이 생기면 한 발 물러나 분위기를 가라앉힌다.","내가 정말 원하는 것이 무엇인지 헷갈릴 때가 있다.","급하지 않은 일은 자꾸 미루게 된다.","편안하고 익숙한 일상이 가장 좋다.","상대의 입장이 먼저 이해되어 내 입장이 흐려진다.","화가 나도 잘 드러내지 않고 넘어간다.","TV나 간식 같은 편한 습관으로 시간을 보내기도 한다.","사람들 사이에서 중재자 역할을 자주 한다.","변화보다 지금 상태를 유지하고 싶다."]];
+const Q=Array.from({length:81},(_,i)=>BY[i%9][i/9|0]);
+const TY=[
+["원칙주의자","완벽보다 “충분히 좋음”을 목표로 하고, 휴식을 일정에 먼저 넣으세요.","장(본능) 중심","옳은 사람이 되고 싶은 욕구 / 잘못되거나 비난받는 것에 대한 두려움","옳고 그름의 기준이 분명하고 스스로를 끊임없이 다듬으려는 유형입니다. 책임감과 성실함이 큰 힘이지만 내면의 비판자가 강해 긴장과 억눌린 짜증으로 이어지기 쉽고, 몸에서는 턱·어깨의 긴장이나 얕은 잠으로 나타나기도 합니다.","성실, 일관성, 공정함, 꾸준한 자기관리","완벽주의, 쉬는 것에 대한 죄책감, 융통성 부족","스트레스를 받으면 4유형처럼 자기연민과 우울로 기울고, 건강할 때는 7유형처럼 가볍고 즐겁게 움직입니다.","기록과 계획이 분명한 운동이 잘 맞습니다. 러닝·사이클 기록, 근력 루틴, 아쉬탕가 요가가 좋고, 주의할 점은 쉬는 날을 건너뛰거나 기록에 집착하는 것입니다. 주 1회는 기록 없이 즐기는 산책이나 춤을 넣어 보세요."],
+["조력가","하루 10분은 나를 위한 시간으로 먼저 확보하세요.","가슴(감정) 중심","사랑받고 필요한 사람이 되고 싶은 욕구 / 사랑받지 못하고 버려지는 것에 대한 두려움","타인의 감정과 필요에 민감하고 따뜻한 관계 속에서 힘을 얻는 유형입니다. 자기 돌봄이 늘 뒤로 밀리고, 인정받지 못하면 서운함이 쌓이며, 쉬지 않고 돌보다 피로가 누적되기 쉽습니다.","공감, 배려, 관계 형성, 격려","과도한 돌봄, 거절의 어려움, 내 욕구를 모르는 것","스트레스를 받으면 8유형처럼 요구가 거칠어지거나 폭발하고, 건강할 때는 4유형처럼 자기 감정과 욕구를 솔직히 마주합니다.","함께하는 운동이 맞습니다. 그룹 수업, 줌바, 팀 스포츠, 운동 친구와의 약속이 좋고, 주의할 점은 남의 일정에 맞추다 내 운동이 사라지는 것입니다. 내 이름으로 고정된 운동 시간을 먼저 잡아 두세요."],
+["성취가","성과 외에 수면과 기분도 함께 기록하고 회복하는 날을 두세요.","가슴(감정) 중심","가치 있고 성공한 사람이 되고 싶은 욕구 / 무가치하거나 실패하는 것에 대한 두려움","목표를 세우고 결과를 만들어 내는 데 에너지가 높은 유형입니다. 상황에 맞게 적응하는 능력이 뛰어나지만 성과와 이미지에 자기 가치를 걸기 쉬워 감정을 뒤로 미루고 번아웃에 이를 수 있습니다.","추진력, 실행력, 동기부여, 자기관리","과로, 비교와 경쟁, 쉬는 것에 대한 불안","스트레스를 받으면 9유형처럼 멍하고 무기력해지고, 건강할 때는 6유형처럼 진정성 있게 함께 헌신합니다.","목표와 기록이 뚜렷한 운동이 맞습니다. 대회·챌린지, HIIT, 러닝 기록, 이른 아침 운동이 좋고, 주의할 점은 보여주기식 운동과 과훈련입니다. 거울이나 SNS 없이 하는 운동과 회복일을 계획에 넣어 보세요."],
+["개성가","메모에 감정을 적어 변화를 살피고, 최소한의 루틴을 만드세요.","가슴(감정) 중심","나만의 정체성과 의미를 찾고 싶은 욕구 / 평범하거나 결핍된 존재일까 하는 두려움","감수성이 풍부하고 깊은 감정과 진정성을 소중히 하는 유형입니다. 창의적이고 공감이 크지만 부족한 것에 시선이 쏠리고 기분의 파도에 따라 생활 리듬이 흔들리기 쉽습니다.","공감, 창의성, 진정성, 감정 표현","기분에 좌우되는 루틴, 자기 비하, 우울감","스트레스를 받으면 2유형처럼 관계에 매달리고, 건강할 때는 1유형처럼 원칙을 세워 꾸준히 실행합니다.","의미와 표현이 담긴 운동이 맞습니다. 요가, 필라테스, 현대무용, 자연 속 하이킹, 수영이 좋고, 주의할 점은 기분이 가라앉는 날 운동을 통째로 쉬는 것입니다. 기분과 상관없이 “최소 10분” 규칙을 두세요."],
+["탐구자","혼자 할 운동 루틴을 만들고, 주 1회는 사람과 함께하는 활동을 넣으세요.","머리(사고) 중심","유능하고 이해력 있는 사람이 되고 싶은 욕구 / 무능하거나 침범당하는 것에 대한 두려움","관찰하고 깊이 이해하며 혼자만의 시간으로 에너지를 채우는 유형입니다. 독립적이고 분석력이 뛰어나지만 에너지를 아끼려 사람과 감정, 때로는 몸의 감각에서도 거리를 두는 경향이 있습니다.","분석력, 집중력, 독립성, 객관성","고립, 몸의 신호 무시, 행동 전 과도한 준비","스트레스를 받으면 7유형처럼 산만하고 충동적이 되고, 건강할 때는 8유형처럼 자신 있게 행동합니다.","원리를 이해하고 기술을 쌓는 혼자 운동이 맞습니다. 러닝, 수영, 클라이밍, 앱·데이터를 활용한 웨이트, 태극권이 좋고, 주의할 점은 머리로만 하는 운동입니다. 운동 중 몸의 감각을 느끼는 연습과 주 1회 함께하는 활동을 더해 보세요."],
+["충실가","불안할 땐 천천히 걷기나 호흡을 쓰고, 함께하는 운동 모임을 찾아보세요.","머리(사고) 중심","안전하고 지지받고 싶은 욕구 / 지지 없이 혼자 남겨지는 것에 대한 두려움","성실하고 책임감이 강하며 위험을 먼저 알아채는 유형입니다. 준비성과 의리가 큰 힘이지만 최악을 상상하며 걱정이 커지거나 결정을 미루기 쉽고, 긴장이 몸에 오래 남을 수 있습니다.","책임감, 준비성, 충성심, 팀워크","과도한 걱정, 결정 지연, 권위에 대한 양가감정","스트레스를 받으면 3유형처럼 과하게 몰아치며 경쟁하고, 건강할 때는 9유형처럼 평온하게 신뢰합니다.","구조와 동료가 있는 운동이 맞습니다. 그룹 수업, 러닝 크루, 트레이너와 함께하는 운동, 등산 모임, 무술이 좋고, 주의할 점은 다칠까 걱정해 시작을 미루는 것입니다. 단계별 계획과 워밍업 루틴을 만들고 불안한 날은 걷기와 호흡으로 대신하세요."],
+["낙천가","운동을 돌려가며 하되, 시작한 루틴은 2주간 이어 가 보세요.","머리(사고) 중심","행복하고 만족하고 싶은 욕구 / 고통과 결핍에 갇히는 것에 대한 두려움","즐거움과 새로운 가능성에 끌리는 활기찬 유형입니다. 낙관적이고 창의적이지만 불편한 감정을 다른 활동으로 피하다 보니 벌여 놓은 일이 많고 끝맺음이 약해질 수 있습니다.","낙관성, 활력, 창의성, 적응력","끝맺음 부족, 과식·과활동, 지루함을 못 견딤","스트레스를 받으면 1유형처럼 날카롭고 비판적이 되고, 건강할 때는 5유형처럼 깊이 집중합니다.","다양하고 재미있는 운동이 맞습니다. 댄스, 서핑, 클라이밍, 트레일 러닝, 새로운 클래스가 좋고, 주의할 점은 한 달을 넘기기 어렵다는 것입니다. 요일별로 다른 운동을 돌리되 하나는 2주 이상 이어 가 보세요."],
+["도전가","강한 활동 뒤에는 회복과 수면을 계획하고, 감정을 말로 표현해 보세요.","장(본능) 중심","스스로를 지키고 주도하고 싶은 욕구 / 통제당하고 침해받는 것에 대한 두려움","힘이 있고 직설적이며 주변을 보호하고 이끄는 유형입니다. 추진력이 크지만 약한 모습을 드러내기 어려워 감정을 누르고, 몸을 한계까지 쓰다 회복을 놓치기 쉽습니다.","결단력, 추진력, 보호 본능, 에너지","과훈련, 회복 무시, 감정 억제","스트레스를 받으면 5유형처럼 혼자 틀어박히고, 건강할 때는 2유형처럼 부드럽게 돌봅니다.","강도 높고 경쟁적인 운동이 맞습니다. 웨이트, 크로스핏, 복싱·격투 운동, 팀 스포츠가 좋고, 주의할 점은 회복과 수면, 부상 신호를 무시하는 것입니다. 회복일, 스트레칭, 호흡 운동을 계획에 넣으세요."],
+["평화주의자","시간을 정한 작고 구체적인 루틴을 만들고 알림을 활용하세요.","장(본능) 중심","내면과 관계의 평화를 지키고 싶은 욕구 / 단절과 갈등에 대한 두려움","안정과 조화를 중시하고 주변을 편안하게 만드는 유형입니다. 포용력이 크지만 자기 의견과 우선순위가 흐려지기 쉽고, 편안한 습관에 머물며 중요한 일을 미루는 경향이 있습니다.","포용력, 안정감, 조화, 인내","무기력, 자기주장 약함, 시작의 어려움","스트레스를 받으면 6유형처럼 불안과 걱정이 커지고, 건강할 때는 3유형처럼 목표를 향해 활기차게 움직입니다.","편안하고 리듬 있는 운동이 맞습니다. 산책, 자전거, 수영, 요가, 댄스가 좋고, 가장 큰 장벽은 시작입니다. 시간과 장소를 고정하고 알림을 켜며 함께할 친구와 아주 작은 목표로 시작해 보세요."]];
+const PG={weight:["체중 관리",["체중이나 컨디션 매일 기록","목표 일수만큼 30분 이상 운동","물 하루 6컵 이상"]],sleep:["수면 개선",["매일 같은 시간에 자고 일어나기","잠들기 1시간 전 화면 줄이기","오후 늦은 카페인 피하기"]],active:["활동량 늘리기",["하루 걸음 수 기록","목표 일수만큼 20분 이상 운동","한 시간마다 스트레칭"]],stress:["스트레스 관리",["기분과 에너지 매일 기록","하루 5분 호흡이나 명상","좋아하는 활동에 시간 쓰기"]]};
+const MOOD=["아주 나쁨","나쁨","보통","좋음","아주 좋음"],HASH="4e0436490ce3e47da1e18d1f65921629ea04f6df28469b2c809bd07e9447ac82",K="hcc_v1";
+const app=document.getElementById("app");let tab="home",edit=null,retake=false,pick=null,editProg=false,exp="";
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}
+S.checkins=S.checkins||{};if(S.enn&&S.enn.v!=81)delete S.enn;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{toast("이 브라우저에서는 저장할 수 없습니다. 저장 설정을 확인해 주세요.")}};
+const toast=m=>{const t=document.getElementById("t");t.textContent=m;t.classList.add("on");clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove("on"),2500)};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const F=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul"}),today=()=>F.format(new Date());
+const add=(d,n)=>{const t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const week=()=>Array.from({length:7},(_,i)=>add(today(),i-6)),dw=d=>"일월화수목금토"[new Date(d+"T00:00:00Z").getUTCDay()];
+const n1=v=>v==null?"-":+Number(v).toFixed(1);
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,"0")).join("");
+const bars=(a,max)=>`<div class="bars">${a.map(([d,v])=>`<div class="b"><div class="col"><i class="${v==null?"n":d==today()?"t":""}" style="height:${v==null?4:Math.max(6,v/max*100)}%"></i></div>${v==null?"&nbsp;":n1(v)}<span>${dw(d)}</span></div>`).join("")}</div>`;
+const lastW=()=>{const k=Object.keys(S.checkins).sort().reverse().find(d=>S.checkins[d].w!=null);return k?S.checkins[k].w:S.health?.w??null};
+const actDays=()=>week().filter(d=>(S.checkins[d]?.ex||0)>0).length;
+
+const gate=()=>{app.innerHTML=`<div class="g"><div class="hero"><h1>HCC Premium Wellness</h1><p>나의 몸과 마음을 한곳에서 돌보는 웰니스 공간. 가입 없이 출입코드만 입력하세요.</p></div><form class="c" data-f="pin"><h2>출입코드</h2><label for="pin">안내받은 코드를 입력해 주세요</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" required><p class="e" id="pe" role="alert"></p><button class="btn" style="width:100%">입장하기</button></form></div>`};
+const consent=()=>{app.innerHTML=`<div class="g"><form class="c" data-f="consent"><h2>개인정보 수집·이용 동의</h2><ul style="padding-left:1.1rem;font-size:.92rem"><li><b>수집 항목:</b> 키, 몸무게, 생활 습관, 체크인, 성향 검사 응답과 결과, 프로그램 설정</li><li><b>이용 목적:</b> 개인별 현황·추이 표시, 성향 분석, 맞춤 프로그램</li><li><b>보관:</b> 이름·이메일은 받지 않으며, 기록은 이 기기의 브라우저에만 저장되고 서버로 전송되지 않습니다.</li><li><b>권리:</b> [내 정보]에서 동의 철회, 내보내기, 전체 삭제를 할 수 있습니다.</li><li><b>주의:</b> 브라우저 데이터를 지우거나 다른 기기로 접속하면 기록을 열 수 없으니 미리 내보내 두세요.</li></ul><label style="display:flex;gap:.6rem;align-items:center;font-weight:400"><input type="checkbox" name="ok" style="width:22px;min-height:22px">위 내용을 확인했고 동의합니다.</label><p class="e" id="ce" role="alert"></p><button class="btn" style="width:100%">동의하고 시작하기</button></form></div>`};
+
+const home=()=>{const C=S.checkins,w=week(),t=C[today()],bw=lastW(),h=S.health?.h,bmi=bw&&h?bw/((h/100)**2):null,e=S.enn,p=S.prog;
+const ch=(ti,k,m)=>`<section class="c"><h3>${ti}</h3>${bars(w.map(d=>[d,C[d]?C[d][k]??null:null]),m)}</section>`;
+return`<div class="hero"><h2>${t?"오늘 체크인을 마쳤어요":"오늘의 체크인을 시작해 볼까요?"}</h2><p>${t?`기분 ${MOOD[t.mood-1]} · 수면 ${n1(t.sl)}시간 · 운동 ${t.ex||0}분`:"기분, 수면, 운동을 1분이면 기록할 수 있어요."}</p><button class="btn" style="background:var(--on);color:var(--sp)" data-a="tab" data-v="checkin">${t?"기록 수정":"체크인 하기"}</button></div>
+<div class="cs">${ch("수면 (시간)","sl",10)}${ch("운동 (분)","ex",Math.max(30,...w.map(d=>C[d]?.ex||0)))}${ch("기분 (1~5)","mood",5)}
+<section class="c"><h3>체중과 BMI</h3>${bw?`<div class="big">${n1(bw)}<small> kg</small></div>${bmi?`<p>BMI ${n1(bmi)} · ${bmi<18.5?"저체중":bmi<23?"정상":bmi<25?"과체중":"비만"} 구간</p>`:""}`:`<p class="m">[내 정보]에서 키와 몸무게를 입력하세요.</p>`}</section>
+<section class="c"><h3>나의 성향</h3>${e?`<div class="big" style="font-size:1.3rem">${e.top.map(x=>x+"유형 "+TY[x-1][0]).join(" / ")}</div>`:`<p class="m">27문항으로 성향을 알아보세요.</p><button class="btn o" data-a="tab" data-v="mind">검사하기</button>`}</section>
+<section class="c"><h3>${p?PG[p.t][0]:"웰니스 프로그램"}</h3>${p?`<div class="big">${actDays()}<small> / ${p.d}일 (최근 7일 운동)</small></div><div class="mt"><b style="width:${Math.min(100,actDays()/p.d*100)}%"></b></div>`:`<p class="m">목표에 맞는 프로그램을 시작해 보세요.</p><button class="btn o" data-a="tab" data-v="program">프로그램 보기</button>`}</section></div>`};
+
+const checkin=()=>{const day=edit||today(),r=S.checkins[day]||{},v=k=>esc(r[k]??"");
+const recent=Object.keys(S.checkins).sort().reverse().slice(0,10);
+return`<h2>매일 체크인</h2><form class="c" data-f="checkin"><label for="day">날짜</label><input id="day" name="day" type="date" value="${day}" max="${today()}" min="${add(today(),-90)}">
+<label>기분</label><div class="seg">${MOOD.map((m,i)=>`<label><input type="radio" name="mood" value="${i+1}" ${r.mood==i+1?"checked":""}><span>${m}</span></label>`).join("")}</div>
+<div class="two"><div><label for="sl">수면 (시간)</label><input id="sl" name="sl" type="number" step="0.5" min="0" max="24" value="${v("sl")}"></div><div><label for="wc">물 (컵)</label><input id="wc" name="wc" type="number" min="0" max="30" value="${v("wc")}"></div><div><label for="ex">운동 (분)</label><input id="ex" name="ex" type="number" min="0" max="600" value="${v("ex")}"></div><div><label for="w">체중 (kg)</label><input id="w" name="w" type="number" step="0.1" min="20" max="300" value="${v("w")}"></div></div>
+<label for="nt">메모</label><textarea id="nt" name="nt" maxlength="500">${v("nt")}</textarea><p class="e" id="ke" role="alert"></p><div class="r"><button class="btn">저장하기</button>${r.mood?`<button type="button" class="btn d" data-a="delc" data-v="${day}">이 기록 삭제</button>`:""}</div></form>
+<section class="c"><h3>최근 기록</h3>${recent.length?`<ul class="l">${recent.map(d=>`<li><span>${d.slice(5).replace("-","/")} (${dw(d)}) 기분 ${MOOD[S.checkins[d].mood-1]} · 수면 ${n1(S.checkins[d].sl)}h · 운동 ${S.checkins[d].ex||0}분</span><button class="btn o" data-a="edit" data-v="${d}">수정</button></li>`).join("")}</ul>`:`<p class="m">아직 기록이 없습니다. 첫 체크인을 남겨 보세요.</p>`}</section>`};
+
+const rows=x=>{const y=TY[x-1];return[["핵심 동기",y[3]],["해석",y[4]],["강점",y[5]],["주의할 점",y[6]],["스트레스·성장 방향",y[7]],["어울리는 운동 스타일",y[8]]]};
+const mind=()=>{const e=S.enn;
+if(e&&!retake){return`<h2>성향 분석 결과</h2><div class="hero"><h3>${e.top.map(x=>x+"유형 "+TY[x-1][0]).join(" · ")}</h3><p>${e.top.map(x=>TY[x-1][2]).join(" · ")}. 동점이면 여러 유형이 함께 표시됩니다.</p></div><section class="c"><h3>유형별 총점 (1~9번, 각 최대 45점)</h3>${e.s.map((v,i)=>`<div class="tb ${e.top.includes(i+1)?"t":""}"><span>${i+1}. ${TY[i][0]}</span><div class="mt"><b style="width:${v/45*100}%"></b></div><span>${v}점</span></div>`).join("")}</section>${e.top.map(x=>`<section class="c"><h3>${x}유형 ${TY[x-1][0]}</h3>${rows(x).map(([l,v])=>`<p><b>${l}</b><br>${v}</p>`).join("")}</section>`).join("")}<div class="r"><button class="btn" data-a="pdf">A4 PDF로 저장</button><button class="btn o" data-a="retake">다시 검사하기</button></div><p class="m" style="margin-top:.8rem">Riso·Hudson의 아홉 유형 체계 등 애니어그램 전문 자료를 바탕으로 정리한 참고용 해석입니다. 운동 스타일은 대중 웰니스 자료를 종합한 경향이며 의학적 근거나 진단이 아닙니다. 문항은 이 페이지용으로 새로 작성한 것으로, 공식 검사(RHETI 등)와 다릅니다.</p>`}
+return`<h2>성향 분석 (81문항)</h2><p class="m">지금의 나와 가까운 정도를 골라 주세요. 정답은 없고, 약 15분 걸립니다.</p><form data-f="enn"><div class="c">${Q.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${q}</legend><div class="seg" style="margin-top:.4rem">${["전혀 아니다","아니다","보통","그렇다","매우 그렇다"].map((l,k)=>`<label><input type="radio" name="q${i}" value="${k+1}"><span>${l}</span></label>`).join("")}</div></fieldset>`).join("")}</div><p class="e" id="ne" role="alert"></p><button class="btn">결과 보기</button></form>`};
+
+const program=()=>{const p=S.prog;
+if(!p||editProg||pick){if(pick){const x=PG[pick];return`<h2>${x[0]}</h2><form class="c" data-f="prog"><label for="d">주당 운동 목표 (일)</label><input id="d" name="d" type="number" min="1" max="7" value="${p?.d||3}"><p class="e" id="pge" role="alert"></p><div class="r"><button class="btn">${p?"수정 저장":"프로그램 시작"}</button><button type="button" class="btn o" data-a="back">뒤로</button></div></form>`}
+return`<h2>웰니스 프로그램</h2><p class="m">목표에 맞는 프로그램을 선택하세요.</p>${Object.entries(PG).map(([k,x])=>`<button class="opt" data-a="pick" data-v="${k}"><b>${x[0]}</b></button>`).join("")}`}
+const x=PG[p.t],a=actDays();
+return`<h2>${x[0]}</h2><section class="c"><h3>이번 주 진행 (최근 7일)</h3><div class="big">${a}<small> / ${p.d}일 운동</small></div><div class="mt" style="margin:.6rem 0"><b style="width:${Math.min(100,a/p.d*100)}%"></b></div><p class="m">시작일 ${p.s}</p></section><section class="c"><h3>실천 과제</h3><ul class="l">${x[1].map(t=>`<li>${t}</li>`).join("")}</ul></section>${S.enn?`<section class="c"><h3>나의 성향에 맞춘 조언</h3>${S.enn.top.map(t=>`<p>${TY[t-1][1]}</p>`).join("")}</section>`:""}<div class="r"><button class="btn o" data-a="editp">목표 수정</button><button class="btn d" data-a="endp">프로그램 종료</button></div><p class="m" style="margin-top:.8rem">일반 웰니스 안내이며 의학적 진단·치료를 대신하지 않습니다.</p>`};
+
+const me=()=>{const h=S.health||{};
+return`<h2>내 정보</h2><form class="c" data-f="health"><h3>신체·생활 정보</h3><div class="two"><div><label for="h">키 (cm)</label><input id="h" name="h" type="number" step="0.1" min="100" max="250" required value="${esc(h.h??"")}"></div><div><label for="w">몸무게 (kg)</label><input id="w" name="w" type="number" step="0.1" min="20" max="300" required value="${esc(h.w??"")}"></div><div><label for="sg">목표 수면 (시간)</label><input id="sg" name="sg" type="number" step="0.5" min="3" max="12" value="${esc(h.sg??"")}"></div><div><label for="sm">흡연</label><select id="sm" name="sm">${[["n","비흡연"],["f","과거 흡연"],["c","현재 흡연"]].map(([k,l])=>`<option value="${k}" ${(h.sm||"n")==k?"selected":""}>${l}</option>`).join("")}</select></div></div><p class="e" id="he" role="alert"></p><button class="btn">저장하기</button></form>
+<section class="c"><h3>개인정보 관리</h3><p class="m">이 프로필은 ${new Date(S.created||Date.now()).toLocaleDateString("ko-KR")}에 이 브라우저에서 만들어졌습니다.</p><div class="note">브라우저 데이터를 지우거나 다른 기기에서 접속하면 새 프로필이 만들어집니다. 보관이 필요하면 내보내기를 이용하세요.</div><div class="r"><button class="btn o" data-a="export">내 데이터 내보내기</button><button class="btn o" data-a="revoke">동의 철회</button><button class="btn d" data-a="wipe">모든 데이터 삭제</button></div>${exp?`<label for="ex2">복사해서 보관하세요</label><textarea id="ex2" rows="6" readonly>${esc(exp)}</textarea>`:""}</section>`};
+
+function draw(){if(!S.gate)return gate();if(!S.consent)return consent();
+app.innerHTML=`<main>${{home,checkin,mind,program,me}[tab]()}</main><nav aria-label="주 메뉴">${[["home","홈"],["checkin","체크인"],["mind","성향"],["program","프로그램"],["me","내 정보"]].map(([k,n])=>`<button data-a="tab" data-v="${k}" ${k==tab?'aria-current="page"':""}>${n}</button>`).join("")}</nav>${dlgH()}`}
+
+let dlg=null;
+const ask=(m,a,v,t)=>{dlg={m,a,v,t};draw()};
+const dlgH=()=>dlg?`<div class="dlg" role="alertdialog" aria-modal="true"><div><p>${esc(dlg.m)}</p>${dlg.t?'<input id="dt" aria-label="확인 입력" placeholder="삭제">':""}<div class="r"><button class="btn d" data-a="dyes">확인</button><button class="btn o" data-a="dno">취소</button></div></div></div>`:"";
+async function savePdf(){const e=S.enn,W=1240,H=1754,M=90,pg=[];let cv,x,y;
+const np=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textBaseline="top";pg.push(cv);y=M};
+const fo=(s,b)=>{x.font=`${b?"700 ":""}${s}px "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif`};
+const para=(tx,s,b,c,gap)=>{const lh=s*1.55,out=[];let ln="";fo(s,b);for(const ch of tx){if(x.measureText(ln+ch).width>W-2*M){out.push(ln);ln=ch}else ln+=ch}out.push(ln);for(const l of out){if(y+lh>H-M){np()}fo(s,b);x.fillStyle=c||"#17282A";x.fillText(l,M,y);y+=lh}y+=gap??10};
+np();para("HCC Premium Wellness",28,1,"#5B6F6D",4);para("애니어그램 성향 분석 결과",50,1,"#123B3A",4);para("검사일 "+new Date(e.at).toLocaleDateString("ko-KR"),24,0,"#5B6F6D",26);
+para("유형별 총점 (각 최대 45점)",30,1,"#123B3A",12);
+e.s.forEach((v,i)=>{const top=e.top.includes(i+1);fo(26,top);x.fillStyle="#17282A";x.fillText(`${i+1}. ${TY[i][0]}`,M,y);const bx=M+260,bw=W-2*M-380;x.fillStyle="#D5E1DC";x.fillRect(bx,y+4,bw,26);x.fillStyle=top?"#B9822F":"#123B3A";x.fillRect(bx,y+4,bw*v/45,26);x.fillStyle="#17282A";x.fillText(v+"점",bx+bw+16,y);y+=50});
+y+=24;
+for(const t of e.top){para(`${t}유형 ${TY[t-1][0]} (${TY[t-1][2]})`,36,1,"#123B3A",10);for(const[l,v]of rows(t)){para(l,26,1,"#B9822F",2);para(v,24,0,"#17282A",14)}}
+para("Riso·Hudson 등 애니어그램 전문 자료를 바탕으로 정리한 참고용 해석이며 진단이 아닙니다. 운동 스타일은 대중 웰니스 자료를 종합한 경향입니다.",20,0,"#5B6F6D",0);
+const enc=new TextEncoder(),parts=[],off=[];let len=0;const push=b=>{if(typeof b=="string")b=enc.encode(b);parts.push(b);len+=b.length};
+const n=pg.length,N=3+3*n;push("%PDF-1.4\n");off[1]=len;push("1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n");off[2]=len;push(`2 0 obj\n<</Type/Pages/Count ${n}/Kids[${pg.map((_,i)=>`${3+3*i} 0 R`).join(" ")}]>>\nendobj\n`);
+pg.forEach((c,i)=>{const a=3+3*i,j=Uint8Array.from(atob(c.toDataURL("image/jpeg",.9).split(",")[1]),ch=>ch.charCodeAt(0)),ct="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+off[a]=len;push(`${a} 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>\nendobj\n`);
+off[a+1]=len;push(`${a+1} 0 obj\n<</Length ${ct.length}>>\nstream\n${ct}\nendstream\nendobj\n`);
+off[a+2]=len;push(`${a+2} 0 obj\n<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`);push(j);push("\nendstream\nendobj\n")});
+const xp=len;push(`xref\n0 ${N}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${xp}\n%%EOF`);
+const dl=await window.claude?.use("downloads");if(!dl){toast("이 환경에서는 파일 저장을 쓸 수 없습니다. 상단 Export → PDF를 이용해 주세요.");return}
+await dl.save({filename:"hcc-enneagram-report.pdf",data:new Blob(parts,{type:"application/pdf"})})}
+async function act(a,v,ok){
+if(a=="tab"){tab=v;edit=null;retake=false;pick=null;editProg=false}
+else if(a=="dno")dlg=null;
+else if(a=="dyes"){const q=dlg;if(q.t&&document.getElementById("dt").value.trim()!=="삭제"){toast("“삭제”를 정확히 입력해 주세요.");return}dlg=null;return act(q.a,q.v,1)}
+else if(a=="edit"){edit=v;scrollTo(0,0)}
+else if(a=="delc"){if(!ok)return ask("이 날의 기록을 삭제할까요?",a,v);delete S.checkins[v];save();edit=null;toast("삭제했습니다.")}
+else if(a=="retake")retake=true;
+else if(a=="pick")pick=v;
+else if(a=="back"){pick=null;editProg=false}
+else if(a=="editp")editProg=true;
+else if(a=="endp"){if(!ok)return ask("프로그램을 종료할까요? 체크인 기록은 유지되고, 종료 후 새 프로그램을 다시 설정할 수 있습니다.",a,v);delete S.prog;pick=null;editProg=false;save();toast("프로그램을 종료했습니다. 새로 설정해 보세요.")}
+else if(a=="pdf"){try{await savePdf()}catch{toast("PDF를 만들지 못했습니다.")}return}
+else if(a=="export"){const d=JSON.stringify({exportedAt:new Date().toISOString(),...S,gate:undefined},null,1);try{const dl=await window.claude?.use("downloads");if(!dl)throw 0;await dl.save({filename:"hcc-my-data.json",data:d})}catch{exp=d}}
+else if(a=="revoke"){if(!ok)return ask("동의를 철회하면 동의 전까지 기록을 볼 수 없습니다. 데이터는 삭제되지 않습니다. 철회할까요?",a,v);delete S.consent;save()}
+else if(a=="wipe"){if(!ok)return ask("모든 기록이 영구 삭제되며 되돌릴 수 없습니다. 계속하려면 아래에 “삭제”를 입력하세요.",a,v,1);try{localStorage.removeItem(K)}catch{}S={checkins:{}};exp=""}
+draw()}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)act(b.dataset.a,b.dataset.v)});
+
+app.addEventListener("change",e=>{if(e.target.id=="day"&&e.target.value){edit=e.target.value;draw()}});
+app.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,k=f.dataset.f,d=Object.fromEntries(new FormData(f)),err=id=>document.getElementById(id),num=(x,lo,hi)=>x===""||x==null?null:(Number(x)>=lo&&Number(x)<=hi?Number(x):NaN);
+if(k=="pin"){if(await sha("hcc:"+d.pin)!==HASH){err("pe").textContent="출입코드가 올바르지 않습니다.";return}S.gate=1;S.created=S.created||Date.now();save()}
+else if(k=="consent"){if(!d.ok){err("ce").textContent="동의에 체크해 주세요.";return}S.consent=Date.now();save()}
+else if(k=="health"){const h=num(d.h,100,250),w=num(d.w,20,300),sg=num(d.sg,3,12);if(h==null||w==null||isNaN(h)||isNaN(w)||isNaN(sg)){err("he").textContent="키, 몸무게, 수면 시간을 올바른 범위로 입력해 주세요.";return}S.health={h,w,sg,sm:d.sm};save();toast("저장했습니다.")}
+else if(k=="checkin"){const v={sl:num(d.sl,0,24),wc:num(d.wc,0,30),ex:num(d.ex,0,600)??0,w:num(d.w,20,300)};if(!d.mood){err("ke").textContent="기분을 선택해 주세요.";return}if(Object.values(v).some(isNaN)||d.day>today()||d.day<add(today(),-90)){err("ke").textContent="입력 범위를 확인해 주세요. 날짜는 최근 90일 이내여야 합니다.";return}S.checkins[d.day]={...v,mood:+d.mood,nt:(d.nt||"").trim().slice(0,500)};save();edit=null;tab="home";toast("체크인을 저장했습니다.")}
+else if(k=="enn"){const s=Array(9).fill(0);for(let i=0;i<81;i++){if(!d["q"+i]){err("ne").textContent=`${i+1}번 문항에 답해 주세요.`;return}s[i%9]+=+d["q"+i]}const m=Math.max(...s);S.enn={s,top:s.map((x,i)=>x==m?i+1:0).filter(Boolean),at:Date.now(),v:81};save();retake=false;scrollTo(0,0)}
+else if(k=="prog"){const n=num(d.d,1,7);if(n==null||isNaN(n)){err("pge").textContent="1~7 사이로 입력해 주세요.";return}S.prog={t:pick||S.prog.t,d:n,s:S.prog?.s||today()};save();pick=null;editProg=false;toast("프로그램을 저장했습니다.")}
+draw()});
+draw();
+</script>
+</body>
+</html>
